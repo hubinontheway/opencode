@@ -60,6 +60,15 @@ export type ReadMediaUrlFn = (uri: string, mime: string, signal?: AbortSignal) =
 
 export type PeekMediaUrlFn = (uri: string, mime: string) => string | undefined
 
+export interface BrowserHTraceView {
+  modelInput: unknown
+  currentNode: unknown
+  chromeDispatch: unknown
+  rawReceipt: unknown
+  adoption: unknown
+  failure?: string
+}
+
 /** A file in the result of a call in a Session, by the call's ID and the file's position in the call's content. */
 export type ToolFileInput = { sessionID: string; callID: string; index: number; mime: string }
 
@@ -87,6 +96,10 @@ export const {
     readMedia?: ReadMediaUrlFn
     peekMedia?: PeekMediaUrlFn
     toolFile?: ToolFileSource
+    readBrowserHTrace?: (
+      input: { sessionID: string; callID: string },
+      signal: AbortSignal,
+    ) => Promise<BrowserHTraceView | null>
     onNavigateToSession?: NavigateToSessionFn
     onSessionHref?: SessionHrefFn
     /** Resolved feature flags of the session's location, from the server's experimental flag endpoint. */
@@ -122,6 +135,7 @@ export const {
       readMedia: props.readMedia,
       peekMedia: props.peekMedia,
       toolFile: props.toolFile,
+      readBrowserHTrace: props.readBrowserHTrace,
     }
   },
 })

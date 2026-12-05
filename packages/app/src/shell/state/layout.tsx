@@ -84,7 +84,7 @@ export type LayoutRoute =
 export const currentRoute = (pathname: string, search: string): LayoutRoute => {
   const parts = pathname.split("/").filter(Boolean)
 
-  if (parts.length === 0) return { type: "home" }
+  if (parts.length === 0 || (parts.length === 1 && parts[0] === "agent")) return { type: "home" }
 
   if (parts[0] === "automations") return { type: "automations" }
 

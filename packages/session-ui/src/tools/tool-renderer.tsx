@@ -1,3 +1,4 @@
+import { BrowserHToolTrace, isBrowserHTool } from "../components/browserh-tool-trace"
 // Current Session tool presentation grouped by visual family.
 import {
   type Accessor,
@@ -1636,6 +1637,9 @@ export function ToolDisplay(
     <Show when={!hideQuestion()}>
       <div data-component="tool-part-wrapper" data-timeline-part-id={props.id}>
         <Switch>
+          <Match when={isBrowserHTool(props.tool) && data.readBrowserHTrace}>
+            <BrowserHToolTrace {...props} />
+          </Match>
           <Match when={stopped()}>
             {(stopped) => (
               <>

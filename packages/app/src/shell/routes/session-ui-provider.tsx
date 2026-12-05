@@ -1,3 +1,4 @@
+import { BrowserHNativeRpc } from "@opencode/schema/browserh-native"
 import { DataProvider, type ToolFileSource, type TurnDiffInput } from "@opencode/session-ui/context"
 import { MarkdownProvider, type ReadMarkdownImage } from "@opencode/session-ui/context/markdown"
 import { useNavigate, useParams } from "@solidjs/router"
@@ -269,6 +270,9 @@ export function SessionUIProvider(
         readMedia={(uri, mime, signal) => serverSDK.media.load(uri, mime, signal)}
         peekMedia={(uri, mime) => serverSDK.media.peek(uri, mime)}
         toolFile={toolFile}
+        readBrowserHTrace={(input, signal) =>
+          serverSDK.api.rpc(BrowserHNativeRpc).trace(input, { location: { directory: directory() }, signal })
+        }
         turnDiff={turnDiff()}
         onNavigateToSession={navigateToSession}
         onSessionHref={href}

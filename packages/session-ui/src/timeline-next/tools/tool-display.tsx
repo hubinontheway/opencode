@@ -1,3 +1,4 @@
+import { BrowserHToolTrace, isBrowserHTool } from "../../components/browserh-tool-trace"
 import type { SessionMessageAssistantTool } from "@opencode/client/promise"
 import { useI18n } from "@opencode/ui/context/i18n"
 import { createMemo, Match, Show, splitProps, Switch, type Component } from "solid-js"
@@ -113,6 +114,9 @@ export function ToolDisplay(
     <Show when={!hideQuestion()}>
       <div data-component="tool-part-wrapper" data-timeline-part-id={toolProps.id}>
         <Switch>
+          <Match when={isBrowserHTool(toolProps.tool) && data.readBrowserHTrace}>
+            <BrowserHToolTrace {...toolProps} />
+          </Match>
           <Match when={stopped()}>
             {(stopped) => (
               <Dynamic component={render()} {...toolProps} output={stopped().output} action={codeAction()} />
